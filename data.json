@@ -1,0 +1,2156 @@
+{
+  "nodes": [
+    {
+      "id": "root",
+      "name": "Company",
+      "description": "Top-level organization",
+      "type": "org",
+      "founded": "2010",
+      "hq": "San Francisco"
+    },
+    {
+      "id": "eng",
+      "name": "Engineering",
+      "description": "Engineering department",
+      "type": "department",
+      "headcount": 120,
+      "budget": "$18M",
+      "boss": "Alice Chen"
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "description": "Sales department",
+      "type": "department",
+      "headcount": 80,
+      "budget": "$12M"
+    },
+    {
+      "id": "hr",
+      "name": "Human Resources",
+      "description": "HR department",
+      "type": "department",
+      "headcount": 25,
+      "budget": "$3M"
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "description": "Product management",
+      "type": "department",
+      "headcount": 30,
+      "budget": "$5M"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "description": "Finance & accounting",
+      "type": "department",
+      "headcount": 20,
+      "budget": "$2M"
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "description": "Legal & compliance",
+      "type": "department",
+      "headcount": 12,
+      "budget": "$2.5M"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "description": "Marketing & growth",
+      "type": "department",
+      "headcount": 35,
+      "budget": "$8M"
+    },
+    {
+      "id": "fe",
+      "name": "Frontend",
+      "description": "Frontend team",
+      "type": "team",
+      "tech": "React, TypeScript",
+      "lead": "Alice Chen"
+    },
+    {
+      "id": "be",
+      "name": "Backend",
+      "description": "Backend team",
+      "type": "team",
+      "tech": "Go, PostgreSQL",
+      "lead": "Bob Martinez"
+    },
+    {
+      "id": "infra",
+      "name": "Infrastructure",
+      "description": "Infra & DevOps",
+      "type": "team",
+      "tech": "Kubernetes, Terraform",
+      "lead": "Carol Kim"
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "description": "ML/AI team",
+      "type": "team",
+      "tech": "Python, PyTorch",
+      "lead": "Dan Okafor"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "description": "Mobile engineering",
+      "type": "team",
+      "tech": "Swift, Kotlin",
+      "lead": "Eva Singh"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "description": "Application security",
+      "type": "team",
+      "tech": "Rust, Go",
+      "lead": "Frank Li"
+    },
+    {
+      "id": "qa",
+      "name": "QA & Testing",
+      "description": "Quality assurance",
+      "type": "team",
+      "tech": "Playwright, Cypress",
+      "lead": "Grace Wu"
+    },
+    {
+      "id": "sales-na",
+      "name": "North America",
+      "description": "NA sales region",
+      "type": "region",
+      "revenue": "$12M",
+      "head": "Hank Davis"
+    },
+    {
+      "id": "sales-eu",
+      "name": "Europe",
+      "description": "EU sales region",
+      "type": "region",
+      "revenue": "$8M",
+      "head": "Irene Müller"
+    },
+    {
+      "id": "sales-apac",
+      "name": "Asia Pacific",
+      "description": "APAC sales region",
+      "type": "region",
+      "revenue": "$5M",
+      "head": "Jun Tanaka"
+    },
+    {
+      "id": "sales-latam",
+      "name": "Latin America",
+      "description": "LATAM sales region",
+      "type": "region",
+      "revenue": "$2M",
+      "head": "Maria Gonzalez"
+    },
+    {
+      "id": "recruit",
+      "name": "Recruiting",
+      "description": "Talent acquisition",
+      "type": "team",
+      "openReqs": 24
+    },
+    {
+      "id": "benefits",
+      "name": "Benefits",
+      "description": "Compensation & benefits",
+      "type": "team"
+    },
+    {
+      "id": "people-ops",
+      "name": "People Ops",
+      "description": "People operations",
+      "type": "team"
+    },
+    {
+      "id": "pm-platform",
+      "name": "Platform PM",
+      "description": "Platform product management",
+      "type": "team",
+      "lead": "Kara Jones"
+    },
+    {
+      "id": "pm-growth",
+      "name": "Growth PM",
+      "description": "Growth product management",
+      "type": "team",
+      "lead": "Leo Park"
+    },
+    {
+      "id": "pm-enterprise",
+      "name": "Enterprise PM",
+      "description": "Enterprise product management",
+      "type": "team",
+      "lead": "Mia Thompson"
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting",
+      "description": "General accounting",
+      "type": "team"
+    },
+    {
+      "id": "fp-and-a",
+      "name": "FP&A",
+      "description": "Financial planning & analysis",
+      "type": "team"
+    },
+    {
+      "id": "tax",
+      "name": "Tax",
+      "description": "Tax compliance",
+      "type": "team"
+    },
+    {
+      "id": "legal-corp",
+      "name": "Corporate Legal",
+      "description": "Corporate law",
+      "type": "team"
+    },
+    {
+      "id": "legal-ip",
+      "name": "IP & Patents",
+      "description": "Intellectual property",
+      "type": "team"
+    },
+    {
+      "id": "compliance",
+      "name": "Compliance",
+      "description": "Regulatory compliance",
+      "type": "team"
+    },
+    {
+      "id": "mktg-content",
+      "name": "Content Marketing",
+      "description": "Blog, SEO, and content",
+      "type": "team",
+      "lead": "Nina Ross"
+    },
+    {
+      "id": "mktg-demand",
+      "name": "Demand Gen",
+      "description": "Demand generation",
+      "type": "team",
+      "lead": "Oscar Patel"
+    },
+    {
+      "id": "mktg-brand",
+      "name": "Brand",
+      "description": "Brand & creative",
+      "type": "team",
+      "lead": "Paula Adams"
+    },
+    {
+      "id": "mktg-events",
+      "name": "Events",
+      "description": "Conferences & events",
+      "type": "team"
+    },
+    {
+      "id": "fe-web",
+      "name": "Web App",
+      "description": "Main web application",
+      "type": "project",
+      "status": "active",
+      "repo": "web-app"
+    },
+    {
+      "id": "fe-design",
+      "name": "Design System",
+      "description": "Shared component library",
+      "type": "project",
+      "status": "maintenance",
+      "repo": "design-system"
+    },
+    {
+      "id": "fe-perf",
+      "name": "Performance",
+      "description": "Web performance optimization",
+      "type": "project",
+      "status": "active",
+      "repo": "web-perf"
+    },
+    {
+      "id": "fe-a11y",
+      "name": "Accessibility",
+      "description": "Accessibility compliance",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "be-api",
+      "name": "API Platform",
+      "description": "Core REST & GraphQL APIs",
+      "type": "project",
+      "status": "active",
+      "repo": "api-platform"
+    },
+    {
+      "id": "be-data",
+      "name": "Data Pipeline",
+      "description": "ETL and data processing",
+      "type": "project",
+      "status": "active",
+      "repo": "data-pipeline"
+    },
+    {
+      "id": "be-auth",
+      "name": "Auth Service",
+      "description": "Authentication & authorization",
+      "type": "project",
+      "status": "active",
+      "repo": "auth-service"
+    },
+    {
+      "id": "be-search",
+      "name": "Search Service",
+      "description": "Full-text search engine",
+      "type": "project",
+      "status": "active",
+      "repo": "search-svc"
+    },
+    {
+      "id": "be-notifications",
+      "name": "Notifications",
+      "description": "Push, email, SMS notifications",
+      "type": "project",
+      "status": "active",
+      "repo": "notifications"
+    },
+    {
+      "id": "infra-k8s",
+      "name": "K8s Clusters",
+      "description": "Production Kubernetes",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "infra-ci",
+      "name": "CI/CD",
+      "description": "Build and deploy pipelines",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "infra-monitoring",
+      "name": "Monitoring",
+      "description": "Observability stack",
+      "type": "project",
+      "status": "active",
+      "tech": "Prometheus, Grafana"
+    },
+    {
+      "id": "infra-network",
+      "name": "Networking",
+      "description": "CDN, DNS, load balancing",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "ml-rec",
+      "name": "Recommendations",
+      "description": "Product recommendation engine",
+      "type": "project",
+      "status": "beta",
+      "accuracy": "89%"
+    },
+    {
+      "id": "ml-nlp",
+      "name": "NLP Services",
+      "description": "Text analysis services",
+      "type": "project",
+      "status": "research"
+    },
+    {
+      "id": "ml-fraud",
+      "name": "Fraud Detection",
+      "description": "Real-time fraud scoring",
+      "type": "project",
+      "status": "active",
+      "accuracy": "96%"
+    },
+    {
+      "id": "ml-vision",
+      "name": "Computer Vision",
+      "description": "Image classification pipeline",
+      "type": "project",
+      "status": "research"
+    },
+    {
+      "id": "mobile-ios",
+      "name": "iOS App",
+      "description": "Native iOS application",
+      "type": "project",
+      "status": "active",
+      "minOS": "iOS 16"
+    },
+    {
+      "id": "mobile-android",
+      "name": "Android App",
+      "description": "Native Android application",
+      "type": "project",
+      "status": "active",
+      "minAPI": "26"
+    },
+    {
+      "id": "mobile-rn",
+      "name": "React Native Shared",
+      "description": "Shared RN components",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "sec-appsec",
+      "name": "AppSec Reviews",
+      "description": "Application security reviews",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "sec-pentest",
+      "name": "Pen Testing",
+      "description": "Penetration testing program",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "sec-soc",
+      "name": "SOC",
+      "description": "Security operations center",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "qa-automation",
+      "name": "Test Automation",
+      "description": "E2E test framework",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "qa-manual",
+      "name": "Manual QA",
+      "description": "Exploratory and manual testing",
+      "type": "project",
+      "status": "active"
+    },
+    {
+      "id": "na-enterprise",
+      "name": "Enterprise Sales",
+      "description": "Large accounts NA",
+      "type": "squad",
+      "dealSize": ">$100K"
+    },
+    {
+      "id": "na-smb",
+      "name": "SMB Sales",
+      "description": "Small business NA",
+      "type": "squad",
+      "dealSize": "<$50K"
+    },
+    {
+      "id": "na-partnerships",
+      "name": "Partnerships",
+      "description": "Strategic partnerships NA",
+      "type": "squad"
+    },
+    {
+      "id": "eu-dach",
+      "name": "DACH",
+      "description": "Germany, Austria, Switzerland",
+      "type": "squad",
+      "revenue": "$3.5M"
+    },
+    {
+      "id": "eu-uk",
+      "name": "UK & Ireland",
+      "description": "UK and Ireland sales",
+      "type": "squad",
+      "revenue": "$2.5M"
+    },
+    {
+      "id": "eu-nordics",
+      "name": "Nordics",
+      "description": "Nordic countries sales",
+      "type": "squad",
+      "revenue": "$1M"
+    },
+    {
+      "id": "eu-france",
+      "name": "France",
+      "description": "France sales",
+      "type": "squad",
+      "revenue": "$1M"
+    },
+    {
+      "id": "apac-japan",
+      "name": "Japan",
+      "description": "Japan sales",
+      "type": "squad",
+      "revenue": "$2M"
+    },
+    {
+      "id": "apac-anz",
+      "name": "ANZ",
+      "description": "Australia & New Zealand",
+      "type": "squad",
+      "revenue": "$1.5M"
+    },
+    {
+      "id": "apac-sea",
+      "name": "Southeast Asia",
+      "description": "SEA sales",
+      "type": "squad",
+      "revenue": "$1.5M"
+    },
+    {
+      "id": "content-blog",
+      "name": "Blog",
+      "description": "Company blog",
+      "type": "project",
+      "posts": 240
+    },
+    {
+      "id": "content-seo",
+      "name": "SEO",
+      "description": "Search engine optimization",
+      "type": "project"
+    },
+    {
+      "id": "content-docs",
+      "name": "Documentation",
+      "description": "Product documentation",
+      "type": "project",
+      "pages": 580
+    },
+    {
+      "id": "demand-paid",
+      "name": "Paid Acquisition",
+      "description": "Google, LinkedIn, Meta ads",
+      "type": "project",
+      "spend": "$2.1M/yr"
+    },
+    {
+      "id": "demand-email",
+      "name": "Email Campaigns",
+      "description": "Drip and newsletter campaigns",
+      "type": "project",
+      "subscribers": "45K"
+    },
+    {
+      "id": "brand-creative",
+      "name": "Creative Studio",
+      "description": "Design and video production",
+      "type": "project"
+    },
+    {
+      "id": "brand-pr",
+      "name": "Public Relations",
+      "description": "Press and media relations",
+      "type": "project"
+    },
+    {
+      "id": "fe-web-dashboard",
+      "name": "Dashboard",
+      "description": "Main dashboard module",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-web-settings",
+      "name": "Settings",
+      "description": "User settings pages",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-web-onboarding",
+      "name": "Onboarding",
+      "description": "New user onboarding flow",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-web-billing",
+      "name": "Billing UI",
+      "description": "Billing and subscription management",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-ds-tokens",
+      "name": "Design Tokens",
+      "description": "Colors, spacing, typography tokens",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-ds-components",
+      "name": "Core Components",
+      "description": "Buttons, inputs, modals",
+      "type": "module",
+      "status": "active"
+    },
+    {
+      "id": "fe-ds-charts",
+      "name": "Chart Components",
+      "description": "Data visualization components",
+      "type": "module",
+      "status": "beta"
+    },
+    {
+      "id": "be-api-rest",
+      "name": "REST API",
+      "description": "RESTful endpoints",
+      "type": "module",
+      "endpoints": 87
+    },
+    {
+      "id": "be-api-graphql",
+      "name": "GraphQL API",
+      "description": "GraphQL schema and resolvers",
+      "type": "module",
+      "types": 42
+    },
+    {
+      "id": "be-api-webhooks",
+      "name": "Webhooks",
+      "description": "Outbound webhook delivery",
+      "type": "module"
+    },
+    {
+      "id": "be-data-ingest",
+      "name": "Data Ingestion",
+      "description": "Event collection pipeline",
+      "type": "module",
+      "throughput": "50K events/sec"
+    },
+    {
+      "id": "be-data-transform",
+      "name": "Transformations",
+      "description": "Data transformation jobs",
+      "type": "module"
+    },
+    {
+      "id": "be-data-warehouse",
+      "name": "Data Warehouse",
+      "description": "Analytical data store",
+      "type": "module",
+      "tech": "BigQuery"
+    },
+    {
+      "id": "be-auth-oauth",
+      "name": "OAuth Provider",
+      "description": "OAuth2 / OIDC provider",
+      "type": "module"
+    },
+    {
+      "id": "be-auth-rbac",
+      "name": "RBAC Engine",
+      "description": "Role-based access control",
+      "type": "module",
+      "roles": 12
+    },
+    {
+      "id": "be-auth-sso",
+      "name": "SSO Integration",
+      "description": "SAML and OIDC SSO",
+      "type": "module",
+      "providers": "Okta, Azure AD, Google"
+    },
+    {
+      "id": "be-search-index",
+      "name": "Indexer",
+      "description": "Search index builder",
+      "type": "module"
+    },
+    {
+      "id": "be-search-query",
+      "name": "Query Engine",
+      "description": "Search query processing",
+      "type": "module"
+    },
+    {
+      "id": "infra-k8s-prod",
+      "name": "Production Cluster",
+      "description": "Production K8s cluster",
+      "type": "module",
+      "nodes": 48,
+      "cloud": "AWS"
+    },
+    {
+      "id": "infra-k8s-staging",
+      "name": "Staging Cluster",
+      "description": "Staging K8s cluster",
+      "type": "module",
+      "nodes": 12,
+      "cloud": "AWS"
+    },
+    {
+      "id": "infra-k8s-dev",
+      "name": "Dev Cluster",
+      "description": "Development K8s cluster",
+      "type": "module",
+      "nodes": 6,
+      "cloud": "AWS"
+    },
+    {
+      "id": "infra-ci-build",
+      "name": "Build System",
+      "description": "CI build orchestration",
+      "type": "module",
+      "tech": "GitHub Actions"
+    },
+    {
+      "id": "infra-ci-deploy",
+      "name": "Deploy Pipeline",
+      "description": "CD deployment pipeline",
+      "type": "module",
+      "tech": "ArgoCD"
+    },
+    {
+      "id": "infra-mon-metrics",
+      "name": "Metrics",
+      "description": "Metrics collection and alerting",
+      "type": "module",
+      "tech": "Prometheus"
+    },
+    {
+      "id": "infra-mon-logs",
+      "name": "Logging",
+      "description": "Centralized log aggregation",
+      "type": "module",
+      "tech": "Loki"
+    },
+    {
+      "id": "infra-mon-traces",
+      "name": "Tracing",
+      "description": "Distributed tracing",
+      "type": "module",
+      "tech": "Jaeger"
+    },
+    {
+      "id": "ml-rec-collab",
+      "name": "Collaborative Filtering",
+      "description": "User-based recommendations",
+      "type": "module"
+    },
+    {
+      "id": "ml-rec-content",
+      "name": "Content-Based",
+      "description": "Content similarity recommendations",
+      "type": "module"
+    },
+    {
+      "id": "ml-rec-serving",
+      "name": "Model Serving",
+      "description": "Real-time inference API",
+      "type": "module",
+      "latency": "12ms p99"
+    },
+    {
+      "id": "ml-fraud-features",
+      "name": "Feature Store",
+      "description": "Real-time fraud features",
+      "type": "module",
+      "features": 140
+    },
+    {
+      "id": "ml-fraud-model",
+      "name": "Scoring Model",
+      "description": "XGBoost fraud classifier",
+      "type": "module"
+    },
+    {
+      "id": "ml-fraud-rules",
+      "name": "Rules Engine",
+      "description": "Business rules overlay",
+      "type": "module",
+      "rules": 85
+    },
+    {
+      "id": "ios-core",
+      "name": "Core Framework",
+      "description": "iOS shared framework",
+      "type": "module"
+    },
+    {
+      "id": "ios-ui",
+      "name": "UI Layer",
+      "description": "SwiftUI views and components",
+      "type": "module"
+    },
+    {
+      "id": "ios-networking",
+      "name": "Networking",
+      "description": "API client and caching",
+      "type": "module"
+    },
+    {
+      "id": "android-core",
+      "name": "Core Module",
+      "description": "Android shared module",
+      "type": "module"
+    },
+    {
+      "id": "android-ui",
+      "name": "UI Layer",
+      "description": "Compose UI components",
+      "type": "module"
+    },
+    {
+      "id": "android-networking",
+      "name": "Networking",
+      "description": "Retrofit API client",
+      "type": "module"
+    },
+    {
+      "id": "qa-auto-e2e",
+      "name": "E2E Tests",
+      "description": "End-to-end test suites",
+      "type": "module",
+      "tests": 420
+    },
+    {
+      "id": "qa-auto-integration",
+      "name": "Integration Tests",
+      "description": "Service integration tests",
+      "type": "module",
+      "tests": 890
+    },
+    {
+      "id": "qa-auto-visual",
+      "name": "Visual Regression",
+      "description": "Screenshot comparison tests",
+      "type": "module",
+      "snapshots": 1200
+    },
+    {
+      "id": "dash-widgets",
+      "name": "Widgets",
+      "description": "Dashboard widget system",
+      "type": "component",
+      "widgets": 14
+    },
+    {
+      "id": "dash-filters",
+      "name": "Filters",
+      "description": "Dashboard filter bar",
+      "type": "component"
+    },
+    {
+      "id": "dash-export",
+      "name": "Export",
+      "description": "PDF and CSV export",
+      "type": "component"
+    },
+    {
+      "id": "dash-realtime",
+      "name": "Real-time Updates",
+      "description": "WebSocket live data",
+      "type": "component"
+    },
+    {
+      "id": "onboard-wizard",
+      "name": "Setup Wizard",
+      "description": "Step-by-step onboarding",
+      "type": "component",
+      "steps": 5
+    },
+    {
+      "id": "onboard-templates",
+      "name": "Templates",
+      "description": "Starter templates",
+      "type": "component",
+      "count": 8
+    },
+    {
+      "id": "onboard-tour",
+      "name": "Product Tour",
+      "description": "Interactive product tour",
+      "type": "component"
+    },
+    {
+      "id": "billing-stripe",
+      "name": "Stripe Integration",
+      "description": "Payment processing",
+      "type": "component",
+      "provider": "Stripe"
+    },
+    {
+      "id": "billing-invoices",
+      "name": "Invoice Generator",
+      "description": "Invoice PDF generation",
+      "type": "component"
+    },
+    {
+      "id": "billing-usage",
+      "name": "Usage Tracking",
+      "description": "Metered billing tracking",
+      "type": "component"
+    },
+    {
+      "id": "ds-button",
+      "name": "Button",
+      "description": "Button component variants",
+      "type": "component",
+      "variants": 6
+    },
+    {
+      "id": "ds-input",
+      "name": "Input",
+      "description": "Text input component",
+      "type": "component"
+    },
+    {
+      "id": "ds-modal",
+      "name": "Modal",
+      "description": "Modal dialog component",
+      "type": "component"
+    },
+    {
+      "id": "ds-table",
+      "name": "DataTable",
+      "description": "Sortable, filterable table",
+      "type": "component"
+    },
+    {
+      "id": "ds-select",
+      "name": "Select",
+      "description": "Dropdown select component",
+      "type": "component"
+    },
+    {
+      "id": "ds-chart-line",
+      "name": "Line Chart",
+      "description": "Time series line chart",
+      "type": "component"
+    },
+    {
+      "id": "ds-chart-bar",
+      "name": "Bar Chart",
+      "description": "Bar and column chart",
+      "type": "component"
+    },
+    {
+      "id": "ds-chart-pie",
+      "name": "Pie Chart",
+      "description": "Pie and donut chart",
+      "type": "component"
+    },
+    {
+      "id": "rest-users",
+      "name": "Users API",
+      "description": "/api/v2/users endpoints",
+      "type": "endpoint",
+      "methods": "GET, POST, PATCH, DELETE"
+    },
+    {
+      "id": "rest-orgs",
+      "name": "Organizations API",
+      "description": "/api/v2/orgs endpoints",
+      "type": "endpoint",
+      "methods": "GET, POST, PATCH"
+    },
+    {
+      "id": "rest-billing",
+      "name": "Billing API",
+      "description": "/api/v2/billing endpoints",
+      "type": "endpoint",
+      "methods": "GET, POST"
+    },
+    {
+      "id": "rest-analytics",
+      "name": "Analytics API",
+      "description": "/api/v2/analytics endpoints",
+      "type": "endpoint",
+      "methods": "GET"
+    },
+    {
+      "id": "gql-queries",
+      "name": "Queries",
+      "description": "GraphQL query resolvers",
+      "type": "component",
+      "count": 35
+    },
+    {
+      "id": "gql-mutations",
+      "name": "Mutations",
+      "description": "GraphQL mutation resolvers",
+      "type": "component",
+      "count": 28
+    },
+    {
+      "id": "gql-subscriptions",
+      "name": "Subscriptions",
+      "description": "Real-time GraphQL subscriptions",
+      "type": "component",
+      "count": 7
+    },
+    {
+      "id": "ingest-kafka",
+      "name": "Kafka Consumer",
+      "description": "Event stream consumer",
+      "type": "component",
+      "partitions": 32
+    },
+    {
+      "id": "ingest-http",
+      "name": "HTTP Collector",
+      "description": "REST event ingestion",
+      "type": "component"
+    },
+    {
+      "id": "ingest-sdk",
+      "name": "Client SDKs",
+      "description": "JS, Python, Go SDKs",
+      "type": "component",
+      "languages": 3
+    },
+    {
+      "id": "k8s-prod-us",
+      "name": "US East",
+      "description": "us-east-1 production",
+      "type": "instance",
+      "pods": 320,
+      "region": "us-east-1"
+    },
+    {
+      "id": "k8s-prod-eu",
+      "name": "EU West",
+      "description": "eu-west-1 production",
+      "type": "instance",
+      "pods": 180,
+      "region": "eu-west-1"
+    },
+    {
+      "id": "k8s-prod-apac",
+      "name": "AP Southeast",
+      "description": "ap-southeast-1 production",
+      "type": "instance",
+      "pods": 95,
+      "region": "ap-southeast-1"
+    },
+    {
+      "id": "metrics-alerts",
+      "name": "Alert Rules",
+      "description": "Alertmanager rules",
+      "type": "component",
+      "rules": 67
+    },
+    {
+      "id": "metrics-dashboards",
+      "name": "Grafana Dashboards",
+      "description": "Monitoring dashboards",
+      "type": "component",
+      "dashboards": 23
+    },
+    {
+      "id": "logs-pipeline",
+      "name": "Log Pipeline",
+      "description": "Log processing pipeline",
+      "type": "component"
+    },
+    {
+      "id": "logs-retention",
+      "name": "Retention Policy",
+      "description": "Log retention management",
+      "type": "component",
+      "retention": "90 days"
+    },
+    {
+      "id": "fraud-velocity",
+      "name": "Velocity Checks",
+      "description": "Transaction velocity features",
+      "type": "component"
+    },
+    {
+      "id": "fraud-device",
+      "name": "Device Fingerprint",
+      "description": "Device fingerprinting features",
+      "type": "component"
+    },
+    {
+      "id": "fraud-geo",
+      "name": "Geo Analysis",
+      "description": "Geographic risk scoring",
+      "type": "component"
+    },
+    {
+      "id": "widget-revenue",
+      "name": "Revenue Widget",
+      "description": "Revenue KPI card",
+      "type": "widget",
+      "chartType": "sparkline"
+    },
+    {
+      "id": "widget-users",
+      "name": "Active Users Widget",
+      "description": "DAU/MAU display",
+      "type": "widget",
+      "chartType": "line"
+    },
+    {
+      "id": "widget-conversion",
+      "name": "Conversion Widget",
+      "description": "Funnel conversion rates",
+      "type": "widget",
+      "chartType": "funnel"
+    },
+    {
+      "id": "widget-health",
+      "name": "System Health Widget",
+      "description": "Service status overview",
+      "type": "widget",
+      "chartType": "status-grid"
+    },
+    {
+      "id": "tour-step-nav",
+      "name": "Navigation Tour",
+      "description": "Tour step: main navigation",
+      "type": "tour-step",
+      "order": 1
+    },
+    {
+      "id": "tour-step-dash",
+      "name": "Dashboard Tour",
+      "description": "Tour step: dashboard overview",
+      "type": "tour-step",
+      "order": 2
+    },
+    {
+      "id": "tour-step-settings",
+      "name": "Settings Tour",
+      "description": "Tour step: account settings",
+      "type": "tour-step",
+      "order": 3
+    },
+    {
+      "id": "stripe-checkout",
+      "name": "Checkout Session",
+      "description": "Stripe Checkout integration",
+      "type": "integration"
+    },
+    {
+      "id": "stripe-portal",
+      "name": "Customer Portal",
+      "description": "Stripe billing portal",
+      "type": "integration"
+    },
+    {
+      "id": "stripe-webhooks",
+      "name": "Stripe Webhooks",
+      "description": "Payment event handling",
+      "type": "integration",
+      "events": 12
+    },
+    {
+      "id": "btn-primary",
+      "name": "Primary Button",
+      "description": "Primary action button",
+      "type": "variant",
+      "states": "default, hover, active, disabled"
+    },
+    {
+      "id": "btn-secondary",
+      "name": "Secondary Button",
+      "description": "Secondary action button",
+      "type": "variant"
+    },
+    {
+      "id": "btn-danger",
+      "name": "Danger Button",
+      "description": "Destructive action button",
+      "type": "variant",
+      "color": "#dc3545"
+    },
+    {
+      "id": "users-list",
+      "name": "List Users",
+      "description": "GET /api/v2/users",
+      "type": "endpoint-detail",
+      "rateLimit": "100/min"
+    },
+    {
+      "id": "users-create",
+      "name": "Create User",
+      "description": "POST /api/v2/users",
+      "type": "endpoint-detail",
+      "rateLimit": "20/min"
+    },
+    {
+      "id": "users-update",
+      "name": "Update User",
+      "description": "PATCH /api/v2/users/:id",
+      "type": "endpoint-detail",
+      "rateLimit": "50/min"
+    },
+    {
+      "id": "users-delete",
+      "name": "Delete User",
+      "description": "DELETE /api/v2/users/:id",
+      "type": "endpoint-detail",
+      "rateLimit": "10/min"
+    },
+    {
+      "id": "kafka-events",
+      "name": "Event Schema",
+      "description": "Avro event schemas",
+      "type": "schema",
+      "schemas": 18
+    },
+    {
+      "id": "kafka-dlq",
+      "name": "Dead Letter Queue",
+      "description": "Failed event handling",
+      "type": "component"
+    },
+    {
+      "id": "sdk-js",
+      "name": "JavaScript SDK",
+      "description": "Browser and Node.js SDK",
+      "type": "library",
+      "version": "3.2.1",
+      "downloads": "12K/week"
+    },
+    {
+      "id": "sdk-python",
+      "name": "Python SDK",
+      "description": "Python client library",
+      "type": "library",
+      "version": "2.1.0",
+      "downloads": "8K/week"
+    },
+    {
+      "id": "sdk-go",
+      "name": "Go SDK",
+      "description": "Go client library",
+      "type": "library",
+      "version": "1.4.2",
+      "downloads": "3K/week"
+    },
+    {
+      "id": "alert-latency",
+      "name": "Latency Alerts",
+      "description": "P99 latency threshold alerts",
+      "type": "alert-rule",
+      "threshold": "500ms"
+    },
+    {
+      "id": "alert-error",
+      "name": "Error Rate Alerts",
+      "description": "5xx error rate alerts",
+      "type": "alert-rule",
+      "threshold": ">1%"
+    },
+    {
+      "id": "alert-capacity",
+      "name": "Capacity Alerts",
+      "description": "CPU/memory capacity alerts",
+      "type": "alert-rule",
+      "threshold": ">85%"
+    },
+    {
+      "id": "alert-disk",
+      "name": "Disk Alerts",
+      "description": "Disk usage alerts",
+      "type": "alert-rule",
+      "threshold": ">90%"
+    },
+    {
+      "id": "revenue-mtd",
+      "name": "MTD Revenue",
+      "description": "Month-to-date revenue figure",
+      "type": "metric",
+      "source": "Stripe API"
+    },
+    {
+      "id": "revenue-trend",
+      "name": "Revenue Trend",
+      "description": "30-day revenue sparkline",
+      "type": "metric",
+      "source": "Data Warehouse"
+    },
+    {
+      "id": "dau-count",
+      "name": "DAU Counter",
+      "description": "Daily active users count",
+      "type": "metric",
+      "source": "Analytics Pipeline"
+    },
+    {
+      "id": "dau-chart",
+      "name": "DAU Chart",
+      "description": "30-day DAU line chart",
+      "type": "metric",
+      "source": "Analytics Pipeline"
+    },
+    {
+      "id": "funnel-signup",
+      "name": "Signup Step",
+      "description": "Signup conversion rate",
+      "type": "funnel-step",
+      "rate": "100%"
+    },
+    {
+      "id": "funnel-activate",
+      "name": "Activation Step",
+      "description": "Activation conversion rate",
+      "type": "funnel-step",
+      "rate": "62%"
+    },
+    {
+      "id": "funnel-subscribe",
+      "name": "Subscribe Step",
+      "description": "Subscription conversion rate",
+      "type": "funnel-step",
+      "rate": "28%"
+    },
+    {
+      "id": "funnel-retain",
+      "name": "Retention Step",
+      "description": "30-day retention rate",
+      "type": "funnel-step",
+      "rate": "85%"
+    },
+    {
+      "id": "js-sdk-core",
+      "name": "Core Module",
+      "description": "Event tracking and identity",
+      "type": "module"
+    },
+    {
+      "id": "js-sdk-plugins",
+      "name": "Plugins",
+      "description": "Analytics, A/B testing plugins",
+      "type": "module",
+      "plugins": 5
+    },
+    {
+      "id": "js-sdk-react",
+      "name": "React Integration",
+      "description": "React hooks and providers",
+      "type": "module"
+    },
+    {
+      "id": "py-sdk-core",
+      "name": "Core Client",
+      "description": "Sync and async HTTP client",
+      "type": "module"
+    },
+    {
+      "id": "py-sdk-django",
+      "name": "Django Integration",
+      "description": "Django middleware",
+      "type": "module"
+    },
+    {
+      "id": "go-sdk-core",
+      "name": "Core Client",
+      "description": "HTTP client with retries",
+      "type": "module"
+    },
+    {
+      "id": "go-sdk-middleware",
+      "name": "HTTP Middleware",
+      "description": "net/http middleware",
+      "type": "module"
+    }
+  ],
+  "edges": [
+    {
+      "source": "root",
+      "target": "eng"
+    },
+    {
+      "source": "root",
+      "target": "sales"
+    },
+    {
+      "source": "root",
+      "target": "hr"
+    },
+    {
+      "source": "root",
+      "target": "product"
+    },
+    {
+      "source": "root",
+      "target": "finance"
+    },
+    {
+      "source": "root",
+      "target": "legal"
+    },
+    {
+      "source": "root",
+      "target": "marketing"
+    },
+    {
+      "source": "eng",
+      "target": "fe"
+    },
+    {
+      "source": "eng",
+      "target": "be"
+    },
+    {
+      "source": "eng",
+      "target": "infra"
+    },
+    {
+      "source": "eng",
+      "target": "ml"
+    },
+    {
+      "source": "eng",
+      "target": "mobile"
+    },
+    {
+      "source": "eng",
+      "target": "security"
+    },
+    {
+      "source": "eng",
+      "target": "qa"
+    },
+    {
+      "source": "sales",
+      "target": "sales-na"
+    },
+    {
+      "source": "sales",
+      "target": "sales-eu"
+    },
+    {
+      "source": "sales",
+      "target": "sales-apac"
+    },
+    {
+      "source": "sales",
+      "target": "sales-latam"
+    },
+    {
+      "source": "hr",
+      "target": "recruit"
+    },
+    {
+      "source": "hr",
+      "target": "benefits"
+    },
+    {
+      "source": "hr",
+      "target": "people-ops"
+    },
+    {
+      "source": "product",
+      "target": "pm-platform"
+    },
+    {
+      "source": "product",
+      "target": "pm-growth"
+    },
+    {
+      "source": "product",
+      "target": "pm-enterprise"
+    },
+    {
+      "source": "finance",
+      "target": "accounting"
+    },
+    {
+      "source": "finance",
+      "target": "fp-and-a"
+    },
+    {
+      "source": "finance",
+      "target": "tax"
+    },
+    {
+      "source": "legal",
+      "target": "legal-corp"
+    },
+    {
+      "source": "legal",
+      "target": "legal-ip"
+    },
+    {
+      "source": "legal",
+      "target": "compliance"
+    },
+    {
+      "source": "marketing",
+      "target": "mktg-content"
+    },
+    {
+      "source": "marketing",
+      "target": "mktg-demand"
+    },
+    {
+      "source": "marketing",
+      "target": "mktg-brand"
+    },
+    {
+      "source": "marketing",
+      "target": "mktg-events"
+    },
+    {
+      "source": "fe",
+      "target": "fe-web"
+    },
+    {
+      "source": "fe",
+      "target": "fe-design"
+    },
+    {
+      "source": "fe",
+      "target": "fe-perf"
+    },
+    {
+      "source": "fe",
+      "target": "fe-a11y"
+    },
+    {
+      "source": "be",
+      "target": "be-api"
+    },
+    {
+      "source": "be",
+      "target": "be-data"
+    },
+    {
+      "source": "be",
+      "target": "be-auth"
+    },
+    {
+      "source": "be",
+      "target": "be-search"
+    },
+    {
+      "source": "be",
+      "target": "be-notifications"
+    },
+    {
+      "source": "infra",
+      "target": "infra-k8s"
+    },
+    {
+      "source": "infra",
+      "target": "infra-ci"
+    },
+    {
+      "source": "infra",
+      "target": "infra-monitoring"
+    },
+    {
+      "source": "infra",
+      "target": "infra-network"
+    },
+    {
+      "source": "ml",
+      "target": "ml-rec"
+    },
+    {
+      "source": "ml",
+      "target": "ml-nlp"
+    },
+    {
+      "source": "ml",
+      "target": "ml-fraud"
+    },
+    {
+      "source": "ml",
+      "target": "ml-vision"
+    },
+    {
+      "source": "mobile",
+      "target": "mobile-ios"
+    },
+    {
+      "source": "mobile",
+      "target": "mobile-android"
+    },
+    {
+      "source": "mobile",
+      "target": "mobile-rn"
+    },
+    {
+      "source": "security",
+      "target": "sec-appsec"
+    },
+    {
+      "source": "security",
+      "target": "sec-pentest"
+    },
+    {
+      "source": "security",
+      "target": "sec-soc"
+    },
+    {
+      "source": "qa",
+      "target": "qa-automation"
+    },
+    {
+      "source": "qa",
+      "target": "qa-manual"
+    },
+    {
+      "source": "sales-na",
+      "target": "na-enterprise"
+    },
+    {
+      "source": "sales-na",
+      "target": "na-smb"
+    },
+    {
+      "source": "sales-na",
+      "target": "na-partnerships"
+    },
+    {
+      "source": "sales-eu",
+      "target": "eu-dach"
+    },
+    {
+      "source": "sales-eu",
+      "target": "eu-uk"
+    },
+    {
+      "source": "sales-eu",
+      "target": "eu-nordics"
+    },
+    {
+      "source": "sales-eu",
+      "target": "eu-france"
+    },
+    {
+      "source": "sales-apac",
+      "target": "apac-japan"
+    },
+    {
+      "source": "sales-apac",
+      "target": "apac-anz"
+    },
+    {
+      "source": "sales-apac",
+      "target": "apac-sea"
+    },
+    {
+      "source": "mktg-content",
+      "target": "content-blog"
+    },
+    {
+      "source": "mktg-content",
+      "target": "content-seo"
+    },
+    {
+      "source": "mktg-content",
+      "target": "content-docs"
+    },
+    {
+      "source": "mktg-demand",
+      "target": "demand-paid"
+    },
+    {
+      "source": "mktg-demand",
+      "target": "demand-email"
+    },
+    {
+      "source": "mktg-brand",
+      "target": "brand-creative"
+    },
+    {
+      "source": "mktg-brand",
+      "target": "brand-pr"
+    },
+    {
+      "source": "fe-web",
+      "target": "fe-web-dashboard"
+    },
+    {
+      "source": "fe-web",
+      "target": "fe-web-settings"
+    },
+    {
+      "source": "fe-web",
+      "target": "fe-web-onboarding"
+    },
+    {
+      "source": "fe-web",
+      "target": "fe-web-billing"
+    },
+    {
+      "source": "fe-design",
+      "target": "fe-ds-tokens"
+    },
+    {
+      "source": "fe-design",
+      "target": "fe-ds-components"
+    },
+    {
+      "source": "fe-design",
+      "target": "fe-ds-charts"
+    },
+    {
+      "source": "be-api",
+      "target": "be-api-rest"
+    },
+    {
+      "source": "be-api",
+      "target": "be-api-graphql"
+    },
+    {
+      "source": "be-api",
+      "target": "be-api-webhooks"
+    },
+    {
+      "source": "be-data",
+      "target": "be-data-ingest"
+    },
+    {
+      "source": "be-data",
+      "target": "be-data-transform"
+    },
+    {
+      "source": "be-data",
+      "target": "be-data-warehouse"
+    },
+    {
+      "source": "be-auth",
+      "target": "be-auth-oauth"
+    },
+    {
+      "source": "be-auth",
+      "target": "be-auth-rbac"
+    },
+    {
+      "source": "be-auth",
+      "target": "be-auth-sso"
+    },
+    {
+      "source": "be-search",
+      "target": "be-search-index"
+    },
+    {
+      "source": "be-search",
+      "target": "be-search-query"
+    },
+    {
+      "source": "infra-k8s",
+      "target": "infra-k8s-prod"
+    },
+    {
+      "source": "infra-k8s",
+      "target": "infra-k8s-staging"
+    },
+    {
+      "source": "infra-k8s",
+      "target": "infra-k8s-dev"
+    },
+    {
+      "source": "infra-ci",
+      "target": "infra-ci-build"
+    },
+    {
+      "source": "infra-ci",
+      "target": "infra-ci-deploy"
+    },
+    {
+      "source": "infra-monitoring",
+      "target": "infra-mon-metrics"
+    },
+    {
+      "source": "infra-monitoring",
+      "target": "infra-mon-logs"
+    },
+    {
+      "source": "infra-monitoring",
+      "target": "infra-mon-traces"
+    },
+    {
+      "source": "ml-rec",
+      "target": "ml-rec-collab"
+    },
+    {
+      "source": "ml-rec",
+      "target": "ml-rec-content"
+    },
+    {
+      "source": "ml-rec",
+      "target": "ml-rec-serving"
+    },
+    {
+      "source": "ml-fraud",
+      "target": "ml-fraud-features"
+    },
+    {
+      "source": "ml-fraud",
+      "target": "ml-fraud-model"
+    },
+    {
+      "source": "ml-fraud",
+      "target": "ml-fraud-rules"
+    },
+    {
+      "source": "mobile-ios",
+      "target": "ios-core"
+    },
+    {
+      "source": "mobile-ios",
+      "target": "ios-ui"
+    },
+    {
+      "source": "mobile-ios",
+      "target": "ios-networking"
+    },
+    {
+      "source": "mobile-android",
+      "target": "android-core"
+    },
+    {
+      "source": "mobile-android",
+      "target": "android-ui"
+    },
+    {
+      "source": "mobile-android",
+      "target": "android-networking"
+    },
+    {
+      "source": "qa-automation",
+      "target": "qa-auto-e2e"
+    },
+    {
+      "source": "qa-automation",
+      "target": "qa-auto-integration"
+    },
+    {
+      "source": "qa-automation",
+      "target": "qa-auto-visual"
+    },
+    {
+      "source": "fe-web-dashboard",
+      "target": "dash-widgets"
+    },
+    {
+      "source": "fe-web-dashboard",
+      "target": "dash-filters"
+    },
+    {
+      "source": "fe-web-dashboard",
+      "target": "dash-export"
+    },
+    {
+      "source": "fe-web-dashboard",
+      "target": "dash-realtime"
+    },
+    {
+      "source": "fe-web-onboarding",
+      "target": "onboard-wizard"
+    },
+    {
+      "source": "fe-web-onboarding",
+      "target": "onboard-templates"
+    },
+    {
+      "source": "fe-web-onboarding",
+      "target": "onboard-tour"
+    },
+    {
+      "source": "fe-web-billing",
+      "target": "billing-stripe"
+    },
+    {
+      "source": "fe-web-billing",
+      "target": "billing-invoices"
+    },
+    {
+      "source": "fe-web-billing",
+      "target": "billing-usage"
+    },
+    {
+      "source": "fe-ds-components",
+      "target": "ds-button"
+    },
+    {
+      "source": "fe-ds-components",
+      "target": "ds-input"
+    },
+    {
+      "source": "fe-ds-components",
+      "target": "ds-modal"
+    },
+    {
+      "source": "fe-ds-components",
+      "target": "ds-table"
+    },
+    {
+      "source": "fe-ds-components",
+      "target": "ds-select"
+    },
+    {
+      "source": "fe-ds-charts",
+      "target": "ds-chart-line"
+    },
+    {
+      "source": "fe-ds-charts",
+      "target": "ds-chart-bar"
+    },
+    {
+      "source": "fe-ds-charts",
+      "target": "ds-chart-pie"
+    },
+    {
+      "source": "be-api-rest",
+      "target": "rest-users"
+    },
+    {
+      "source": "be-api-rest",
+      "target": "rest-orgs"
+    },
+    {
+      "source": "be-api-rest",
+      "target": "rest-billing"
+    },
+    {
+      "source": "be-api-rest",
+      "target": "rest-analytics"
+    },
+    {
+      "source": "be-api-graphql",
+      "target": "gql-queries"
+    },
+    {
+      "source": "be-api-graphql",
+      "target": "gql-mutations"
+    },
+    {
+      "source": "be-api-graphql",
+      "target": "gql-subscriptions"
+    },
+    {
+      "source": "be-data-ingest",
+      "target": "ingest-kafka"
+    },
+    {
+      "source": "be-data-ingest",
+      "target": "ingest-http"
+    },
+    {
+      "source": "be-data-ingest",
+      "target": "ingest-sdk"
+    },
+    {
+      "source": "infra-k8s-prod",
+      "target": "k8s-prod-us"
+    },
+    {
+      "source": "infra-k8s-prod",
+      "target": "k8s-prod-eu"
+    },
+    {
+      "source": "infra-k8s-prod",
+      "target": "k8s-prod-apac"
+    },
+    {
+      "source": "infra-mon-metrics",
+      "target": "metrics-alerts"
+    },
+    {
+      "source": "infra-mon-metrics",
+      "target": "metrics-dashboards"
+    },
+    {
+      "source": "infra-mon-logs",
+      "target": "logs-pipeline"
+    },
+    {
+      "source": "infra-mon-logs",
+      "target": "logs-retention"
+    },
+    {
+      "source": "ml-fraud-features",
+      "target": "fraud-velocity"
+    },
+    {
+      "source": "ml-fraud-features",
+      "target": "fraud-device"
+    },
+    {
+      "source": "ml-fraud-features",
+      "target": "fraud-geo"
+    },
+    {
+      "source": "dash-widgets",
+      "target": "widget-revenue"
+    },
+    {
+      "source": "dash-widgets",
+      "target": "widget-users"
+    },
+    {
+      "source": "dash-widgets",
+      "target": "widget-conversion"
+    },
+    {
+      "source": "dash-widgets",
+      "target": "widget-health"
+    },
+    {
+      "source": "onboard-tour",
+      "target": "tour-step-nav"
+    },
+    {
+      "source": "onboard-tour",
+      "target": "tour-step-dash"
+    },
+    {
+      "source": "onboard-tour",
+      "target": "tour-step-settings"
+    },
+    {
+      "source": "billing-stripe",
+      "target": "stripe-checkout"
+    },
+    {
+      "source": "billing-stripe",
+      "target": "stripe-portal"
+    },
+    {
+      "source": "billing-stripe",
+      "target": "stripe-webhooks"
+    },
+    {
+      "source": "ds-button",
+      "target": "btn-primary"
+    },
+    {
+      "source": "ds-button",
+      "target": "btn-secondary"
+    },
+    {
+      "source": "ds-button",
+      "target": "btn-danger"
+    },
+    {
+      "source": "rest-users",
+      "target": "users-list"
+    },
+    {
+      "source": "rest-users",
+      "target": "users-create"
+    },
+    {
+      "source": "rest-users",
+      "target": "users-update"
+    },
+    {
+      "source": "rest-users",
+      "target": "users-delete"
+    },
+    {
+      "source": "ingest-kafka",
+      "target": "kafka-events"
+    },
+    {
+      "source": "ingest-kafka",
+      "target": "kafka-dlq"
+    },
+    {
+      "source": "ingest-sdk",
+      "target": "sdk-js"
+    },
+    {
+      "source": "ingest-sdk",
+      "target": "sdk-python"
+    },
+    {
+      "source": "ingest-sdk",
+      "target": "sdk-go"
+    },
+    {
+      "source": "metrics-alerts",
+      "target": "alert-latency"
+    },
+    {
+      "source": "metrics-alerts",
+      "target": "alert-error"
+    },
+    {
+      "source": "metrics-alerts",
+      "target": "alert-capacity"
+    },
+    {
+      "source": "metrics-alerts",
+      "target": "alert-disk"
+    },
+    {
+      "source": "widget-revenue",
+      "target": "revenue-mtd"
+    },
+    {
+      "source": "widget-revenue",
+      "target": "revenue-trend"
+    },
+    {
+      "source": "widget-users",
+      "target": "dau-count"
+    },
+    {
+      "source": "widget-users",
+      "target": "dau-chart"
+    },
+    {
+      "source": "widget-conversion",
+      "target": "funnel-signup"
+    },
+    {
+      "source": "widget-conversion",
+      "target": "funnel-activate"
+    },
+    {
+      "source": "widget-conversion",
+      "target": "funnel-subscribe"
+    },
+    {
+      "source": "widget-conversion",
+      "target": "funnel-retain"
+    },
+    {
+      "source": "sdk-js",
+      "target": "js-sdk-core"
+    },
+    {
+      "source": "sdk-js",
+      "target": "js-sdk-plugins"
+    },
+    {
+      "source": "sdk-js",
+      "target": "js-sdk-react"
+    },
+    {
+      "source": "sdk-python",
+      "target": "py-sdk-core"
+    },
+    {
+      "source": "sdk-python",
+      "target": "py-sdk-django"
+    },
+    {
+      "source": "sdk-go",
+      "target": "go-sdk-core"
+    },
+    {
+      "source": "sdk-go",
+      "target": "go-sdk-middleware"
+    }
+  ]
+}

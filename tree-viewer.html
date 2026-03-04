@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tree Viewer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f8f9fa;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    #header {
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    #header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      white-space: nowrap;
+    }
+
+    /* ── Tree Container ── */
+    #tree-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 0;
+      background: #fff;
+    }
+
+    #tree-container:focus-visible {
+      outline: 2px solid #4a7cff;
+      outline-offset: -2px;
+    }
+
+    /* ── Tree Rows ── */
+    .tree-row {
+      display: flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      cursor: default;
+      user-select: none;
+      border-left: 3px solid transparent;
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+
+    .tree-row:hover {
+      background: #f0f4ff;
+      border-left-color: #4a7cff;
+    }
+
+    .chevron {
+      width: 20px;
+      text-align: center;
+      font-size: 10px;
+      color: #999;
+      flex-shrink: 0;
+      line-height: 32px;
+    }
+
+    .chevron.has-children {
+      cursor: pointer;
+      color: #666;
+    }
+
+    .chevron.has-children:hover {
+      color: #333;
+    }
+
+    .node-name {
+      margin-left: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tree-row .child-count {
+      margin-left: 6px;
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* ── Zoom Controls ── */
+    #zoom-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 100;
+    }
+
+    #zoom-controls button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    #zoom-controls button:hover {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    #zoom-level {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      padding: 2px 0;
+    }
+
+    /* ── Tree content wrapper ── */
+    #tree-content {
+      min-width: fit-content;
+      position: relative;
+    }
+
+    /* ── Virtual scroll spacer ── */
+    #tree-spacer {
+      width: 1px;
+      pointer-events: none;
+    }
+
+    /* ── Search ── */
+    #search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 400px;
+      position: relative;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 6px 28px 6px 10px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    #search-input:focus {
+      border-color: #4a7cff;
+      box-shadow: 0 0 0 2px rgba(74,124,255,0.15);
+    }
+
+    #search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      font-size: 14px;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    #search-clear:hover { color: #333; }
+
+    /* ── Load JSON button ── */
+    #load-json-btn {
+      padding: 5px 12px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      background: #f8f9fa;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      color: #333;
+    }
+
+    #load-json-btn:hover {
+      background: #e8edff;
+      border-color: #4a7cff;
+    }
+
+    #file-input { display: none; }
+
+    #search-count {
+      font-size: 12px;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    /* ── Search Results Panel ── */
+    #search-results {
+      display: none;
+      background: #fafbfc;
+      border-bottom: 1px solid #e0e0e0;
+      max-height: 200px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .search-result {
+      display: flex;
+      flex-direction: column;
+      padding: 6px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+    }
+
+    .search-result:hover {
+      background: #e8edff;
+    }
+
+    .result-name {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .result-path {
+      font-size: 11px;
+      color: #888;
+      margin-top: 1px;
+    }
+
+    .result-match {
+      font-size: 11px;
+      color: #6a6a6a;
+      font-style: italic;
+    }
+
+    /* ── Search match highlight on tree rows ── */
+    .tree-row.search-match {
+      background: #fff8e1;
+      border-left-color: #f9a825;
+    }
+
+    .tree-row.search-match:hover {
+      background: #fff3cd;
+    }
+
+    /* ── Focused row (keyboard nav) ── */
+    .tree-row.focused {
+      outline: 2px solid #4a7cff;
+      outline-offset: -2px;
+      background: #f0f4ff;
+    }
+
+    /* ── Flash highlight (search result jump) ── */
+    @keyframes flash-outline {
+      0%   { outline: 2px solid #4a7cff; }
+      100% { outline: 2px solid transparent; }
+    }
+
+    .tree-row.flash {
+      animation: flash-outline 1.2s ease-out forwards;
+    }
+
+    /* ── Controls bar ── */
+    #controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    #controls button {
+      padding: 4px 10px;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      color: #555;
+    }
+
+    #controls button:hover {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    #node-stats {
+      font-size: 12px;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    /* ── Breadcrumb ── */
+    #breadcrumb-bar {
+      display: none;
+      padding: 4px 16px;
+      background: #f5f7fa;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 12px;
+      color: #666;
+      flex-shrink: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    #breadcrumb-bar span {
+      cursor: pointer;
+      color: #4a7cff;
+    }
+
+    #breadcrumb-bar span:hover {
+      text-decoration: underline;
+    }
+
+    #breadcrumb-bar .breadcrumb-sep {
+      color: #999;
+      cursor: default;
+      margin: 0 4px;
+    }
+
+    #breadcrumb-bar .breadcrumb-sep:hover {
+      text-decoration: none;
+    }
+
+    /* ── Empty state ── */
+    #empty-state {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      font-size: 15px;
+    }
+
+    /* ── Detail Footer ── */
+    #detail-footer {
+      flex-shrink: 0;
+      border-top: 1px solid #e0e0e0;
+      background: #fafbfc;
+      padding: 10px 16px;
+      min-height: 48px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    #detail-footer.empty {
+      color: #aaa;
+      font-style: italic;
+    }
+
+    #detail-footer .detail-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    #detail-footer .detail-props {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 12px;
+    }
+
+    #detail-footer .detail-key {
+      color: #666;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    #detail-footer .detail-val {
+      color: #1a1a1a;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <h1>Tree Viewer</h1>
+  <button id="load-json-btn" title="Load tree data from a JSON file">Load JSON</button>
+  <input type="file" id="file-input" accept=".json">
+  <div id="search-bar">
+    <input type="text" id="search-input" placeholder="Search nodes... (/ to focus)">
+    <button id="search-clear" aria-label="Clear search">&times;</button>
+  </div>
+  <span id="search-count"></span>
+  <div id="controls">
+    <button id="expand-all" title="Expand all nodes">Expand All</button>
+    <button id="collapse-all" title="Collapse all nodes">Collapse All</button>
+    <span id="node-stats"></span>
+  </div>
+</div>
+<div id="breadcrumb-bar"></div>
+<div id="search-results"></div>
+<div id="tree-container" tabindex="0" role="tree" aria-label="Tree viewer">
+  <div id="empty-state">No data loaded — click "Load JSON" to open a file</div>
+  <div id="tree-content">
+    <div id="tree-spacer"></div>
+  </div>
+</div>
+<div id="detail-footer" class="empty">Click a node to see its details</div>
+<div id="zoom-controls">
+  <button id="zoom-in" title="Zoom in (Ctrl+scroll up)">+</button>
+  <div id="zoom-level">100%</div>
+  <button id="zoom-out" title="Zoom out (Ctrl+scroll down)">&minus;</button>
+  <button id="zoom-reset" title="Reset zoom">&#8634;</button>
+</div>
+
+<script>
+// ============================================================
+// Data processing: flat nodes+edges → nested tree
+// ============================================================
+
+// No embedded data — use "Load JSON" button to load a .json file
+// Expected format: { "nodes": [...], "edges": [...] }
+
+function buildTree(nodes, edges) {
+  const map = new Map();
+  for (const n of nodes) {
+    map.set(n.id, { ...n, _children: [], _expanded: false, _parent: null, _depth: 0 });
+  }
+
+  const childIds = new Set();
+  for (const e of edges) {
+    const parent = map.get(e.source);
+    const child = map.get(e.target);
+    if (parent && child) {
+      parent._children.push(child);
+      child._parent = parent;
+      childIds.add(e.target);
+    }
+  }
+
+  // Root = node that is never a target
+  let root = null;
+  const roots = [];
+  for (const n of nodes) {
+    if (!childIds.has(n.id)) roots.push(n.id);
+  }
+  if (roots.length > 1) {
+    console.warn("Multiple root nodes detected (using first):", roots);
+  }
+  if (roots.length > 0) root = map.get(roots[0]);
+
+  // Compute depths (with cycle guard)
+  function setDepth(node, depth, visited = new Set()) {
+    if (visited.has(node.id)) return;
+    visited.add(node.id);
+    node._depth = depth;
+    for (const c of node._children) setDepth(c, depth + 1, visited);
+  }
+  if (root) setDepth(root, 0);
+
+  return root;
+}
+
+// ============================================================
+// Collect visible (expanded) nodes in display order
+// ============================================================
+
+function getVisibleNodes(root) {
+  const result = [];
+  function walk(node) {
+    result.push(node);
+    if (node._expanded) {
+      for (const child of node._children) walk(child);
+    }
+  }
+  if (root) walk(root);
+  return result;
+}
+
+// ============================================================
+// Rendering (virtual scroll)
+// ============================================================
+
+const ROW_HEIGHT = 32;
+const BUFFER = 20;
+let currentScale = 1;
+
+function scaledRowHeight() {
+  return ROW_HEIGHT * currentScale;
+}
+const contentEl = document.getElementById("tree-content");
+const spacerEl = document.getElementById("tree-spacer");
+let visibleList = [];
+let renderedRows = new Map(); // id → DOM element
+
+function rebuildVisibleList(root) {
+  visibleList = getVisibleNodes(root);
+  spacerEl.style.height = (visibleList.length * scaledRowHeight()) + "px";
+}
+
+function renderVisibleRange() {
+  const ct = document.getElementById("tree-container");
+  const scrollTop = ct.scrollTop;
+  const viewHeight = ct.clientHeight;
+
+  const rh = scaledRowHeight();
+  const startIdx = Math.max(0, Math.floor(scrollTop / rh) - BUFFER);
+  const endIdx = Math.min(visibleList.length, Math.ceil((scrollTop + viewHeight) / rh) + BUFFER);
+
+  // Determine which IDs should be in the DOM
+  const neededIds = new Set();
+  for (let i = startIdx; i < endIdx; i++) {
+    neededIds.add(visibleList[i].id);
+  }
+
+  // Remove rows no longer in range
+  for (const [id, el] of renderedRows) {
+    if (!neededIds.has(id)) {
+      el.remove();
+      renderedRows.delete(id);
+    }
+  }
+
+  // Create or update rows in range
+  for (let i = startIdx; i < endIdx; i++) {
+    const node = visibleList[i];
+    let row = renderedRows.get(node.id);
+
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "tree-row";
+      row.setAttribute("role", "treeitem");
+      row.dataset.id = node.id;
+
+      const chevron = document.createElement("span");
+      chevron.className = "chevron";
+      row.appendChild(chevron);
+
+      const name = document.createElement("span");
+      name.className = "node-name";
+      row.appendChild(name);
+
+      const count = document.createElement("span");
+      count.className = "child-count";
+      row.appendChild(count);
+
+      row.addEventListener("click", () => {
+        if (node._children.length > 0) {
+          node._expanded = !node._expanded;
+          renderTree(treeRoot);
+        }
+        // Update focus, breadcrumb, and detail footer
+        const idx = visibleList.indexOf(node);
+        if (idx >= 0) setFocused(idx);
+        showDetail(node);
+      });
+
+      contentEl.appendChild(row);
+      renderedRows.set(node.id, row);
+    }
+
+    // Update position and content
+    row.style.top = (i * rh) + "px";
+    row.style.height = rh + "px";
+    row.style.paddingLeft = (Math.min(node._depth, 25) * 24 + 12) + "px";
+
+    const chevron = row.children[0];
+    const hasKids = node._children.length > 0;
+    chevron.className = "chevron" + (hasKids ? " has-children" : "");
+    chevron.textContent = hasKids ? (node._expanded ? "▼" : "▶") : "";
+
+    row.children[1].textContent = node.name;
+    row.children[2].textContent = hasKids ? `(${node._children.length})` : "";
+
+    // ARIA
+    row.setAttribute("aria-level", String(node._depth + 1));
+    row.setAttribute("aria-selected", String(i === focusedIndex));
+    if (hasKids) row.setAttribute("aria-expanded", String(node._expanded));
+    else row.removeAttribute("aria-expanded");
+
+    // Search match
+    row.classList.toggle("search-match", currentMatches.has(node.id));
+    // Keyboard focus
+    row.classList.toggle("focused", i === focusedIndex);
+  }
+}
+
+function renderTree(root) {
+  rebuildVisibleList(root);
+  renderVisibleRange();
+  updateNodeStats();
+}
+
+// ============================================================
+// Detail Footer
+// ============================================================
+
+const detailFooter = document.getElementById("detail-footer");
+const INTERNAL_KEYS = new Set(["id", "name", "_children", "_expanded", "_parent", "_depth"]);
+
+function showDetail(node) {
+  while (detailFooter.firstChild) detailFooter.removeChild(detailFooter.firstChild);
+  detailFooter.classList.remove("empty");
+
+  const title = document.createElement("div");
+  title.className = "detail-title";
+  title.textContent = node.name;
+  detailFooter.appendChild(title);
+
+  const props = Object.keys(node).filter(k => !INTERNAL_KEYS.has(k) && !k.startsWith("_"));
+  if (props.length > 0) {
+    const grid = document.createElement("div");
+    grid.className = "detail-props";
+    for (const key of props) {
+      const keyEl = document.createElement("span");
+      keyEl.className = "detail-key";
+      keyEl.textContent = key;
+      const valEl = document.createElement("span");
+      valEl.className = "detail-val";
+      valEl.textContent = String(node[key]);
+      grid.appendChild(keyEl);
+      grid.appendChild(valEl);
+    }
+    detailFooter.appendChild(grid);
+  }
+}
+
+// ============================================================
+// Search
+// ============================================================
+
+const searchInput = document.getElementById("search-input");
+const searchClear = document.getElementById("search-clear");
+const searchCount = document.getElementById("search-count");
+const searchResults = document.getElementById("search-results");
+let currentMatches = new Set();
+
+function getAllNodes(node, result = []) {
+  result.push(node);
+  for (const c of node._children) getAllNodes(c, result);
+  return result;
+}
+
+function getNodePath(node) {
+  const parts = [];
+  let current = node;
+  while (current) {
+    parts.unshift(current.name);
+    current = current._parent;
+  }
+  return parts.join(" > ");
+}
+
+function searchNodes(root, query) {
+  if (!query.trim()) return [];
+  const q = query.toLowerCase();
+  const all = getAllNodes(root);
+  const matches = [];
+
+  for (const node of all) {
+    let matchField = null;
+    if (typeof node.name === "string" && node.name.toLowerCase().includes(q)) {
+      matchField = "name";
+    } else {
+      for (const key of Object.keys(node)) {
+        if (key.startsWith("_") || key === "id" || key === "name") continue;
+        const val = String(node[key]).toLowerCase();
+        if (val.includes(q)) {
+          matchField = key;
+          break;
+        }
+      }
+    }
+    if (matchField) matches.push({ node, matchField });
+  }
+  return matches;
+}
+
+function expandAncestors(node) {
+  let current = node._parent;
+  while (current) {
+    current._expanded = true;
+    current = current._parent;
+  }
+}
+
+function createSearchResultEl(match) {
+  const div = document.createElement("div");
+  div.className = "search-result";
+  div.dataset.id = match.node.id;
+
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "result-name";
+  nameSpan.textContent = match.node.name;
+  div.appendChild(nameSpan);
+
+  const pathSpan = document.createElement("span");
+  pathSpan.className = "result-path";
+  pathSpan.textContent = getNodePath(match.node);
+  div.appendChild(pathSpan);
+
+  if (match.matchField !== "name") {
+    const matchSpan = document.createElement("span");
+    matchSpan.className = "result-match";
+    matchSpan.textContent = `matched: ${match.matchField} = "${String(match.node[match.matchField])}"`;
+    div.appendChild(matchSpan);
+  }
+
+  div.addEventListener("click", () => scrollToNode(match.node.id));
+  return div;
+}
+
+function performSearch(query) {
+  if (!treeRoot) return;
+  const matches = searchNodes(treeRoot, query);
+  currentMatches = new Set(matches.map(m => m.node.id));
+
+  if (query.trim()) {
+    searchClear.style.display = "block";
+    searchCount.textContent = matches.length + " result" + (matches.length !== 1 ? "s" : "");
+
+    for (const m of matches) expandAncestors(m.node);
+
+    searchResults.style.display = matches.length > 0 ? "block" : "none";
+    while (searchResults.firstChild) searchResults.removeChild(searchResults.firstChild);
+    for (const m of matches) searchResults.appendChild(createSearchResultEl(m));
+  } else {
+    searchClear.style.display = "none";
+    searchCount.textContent = "";
+    searchResults.style.display = "none";
+    while (searchResults.firstChild) searchResults.removeChild(searchResults.firstChild);
+  }
+
+  renderTree(treeRoot);
+}
+
+let searchTimeout;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => performSearch(searchInput.value), 200);
+});
+
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  performSearch("");
+  searchInput.focus();
+});
+
+// ============================================================
+// Node stats
+// ============================================================
+
+const nodeStatsEl = document.getElementById("node-stats");
+let totalNodeCount = 0;
+
+function updateNodeStats() {
+  nodeStatsEl.textContent = `${visibleList.length} / ${totalNodeCount} nodes`;
+}
+
+// ============================================================
+// Expand / Collapse all
+// ============================================================
+
+function setExpandedRecursive(node, expanded) {
+  if (node._children.length > 0) node._expanded = expanded;
+  for (const c of node._children) setExpandedRecursive(c, expanded);
+}
+
+document.getElementById("expand-all").addEventListener("click", () => {
+  if (!treeRoot) return;
+  setExpandedRecursive(treeRoot, true);
+  renderTree(treeRoot);
+});
+
+document.getElementById("collapse-all").addEventListener("click", () => {
+  if (!treeRoot) return;
+  setExpandedRecursive(treeRoot, false);
+  focusedIndex = 0;
+  renderTree(treeRoot);
+  document.getElementById("tree-container").scrollTop = 0;
+});
+
+// ============================================================
+// Breadcrumb
+// ============================================================
+
+const breadcrumbBar = document.getElementById("breadcrumb-bar");
+
+function showBreadcrumb(node) {
+  while (breadcrumbBar.firstChild) breadcrumbBar.removeChild(breadcrumbBar.firstChild);
+
+  const path = [];
+  let current = node;
+  while (current) {
+    path.unshift(current);
+    current = current._parent;
+  }
+
+  for (let i = 0; i < path.length; i++) {
+    if (i > 0) {
+      const sep = document.createElement("span");
+      sep.className = "breadcrumb-sep";
+      sep.textContent = ">";
+      breadcrumbBar.appendChild(sep);
+    }
+    const span = document.createElement("span");
+    span.textContent = path[i].name;
+    span.tabIndex = 0;
+    span.setAttribute("role", "link");
+    const pathNode = path[i];
+    span.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); span.click(); }
+    });
+    span.addEventListener("click", () => {
+      expandAncestors(pathNode);
+      pathNode._expanded = true;
+      renderTree(treeRoot);
+      const idx = visibleList.indexOf(pathNode);
+      if (idx >= 0) setFocused(idx);
+    });
+    breadcrumbBar.appendChild(span);
+  }
+
+  breadcrumbBar.style.display = "block";
+}
+
+// ============================================================
+// Keyboard navigation
+// ============================================================
+
+let focusedIndex = -1;
+
+function scrollToIndex(idx) {
+  const ct = document.getElementById("tree-container");
+  const rh = scaledRowHeight();
+  const targetTop = idx * rh;
+  const targetBottom = targetTop + rh;
+
+  if (targetTop < ct.scrollTop) {
+    ct.scrollTop = targetTop;
+  } else if (targetBottom > ct.scrollTop + ct.clientHeight) {
+    ct.scrollTop = targetBottom - ct.clientHeight;
+  }
+  renderVisibleRange();
+}
+
+function setFocused(idx) {
+  if (idx < 0 || idx >= visibleList.length) return;
+  focusedIndex = idx;
+  scrollToIndex(idx); // triggers renderVisibleRange which applies .focused via classList.toggle
+  const node = visibleList[idx];
+  showBreadcrumb(node);
+  showDetail(node);
+}
+
+document.getElementById("tree-container").addEventListener("keydown", (e) => {
+  if (visibleList.length === 0) return;
+
+  switch (e.key) {
+    case "ArrowDown":
+      e.preventDefault();
+      setFocused(Math.min(focusedIndex + 1, visibleList.length - 1));
+      break;
+
+    case "ArrowUp":
+      e.preventDefault();
+      setFocused(Math.max(focusedIndex - 1, 0));
+      break;
+
+    case "ArrowRight":
+      e.preventDefault();
+      if (focusedIndex >= 0 && focusedIndex < visibleList.length) {
+        const node = visibleList[focusedIndex];
+        if (node._children.length > 0) {
+          if (!node._expanded) {
+            node._expanded = true;
+            renderTree(treeRoot);
+            setFocused(focusedIndex);
+          } else {
+            // Move to first child
+            setFocused(focusedIndex + 1);
+          }
+        }
+      }
+      break;
+
+    case "ArrowLeft":
+      e.preventDefault();
+      if (focusedIndex >= 0 && focusedIndex < visibleList.length) {
+        const node = visibleList[focusedIndex];
+        if (node._expanded && node._children.length > 0) {
+          node._expanded = false;
+          renderTree(treeRoot);
+          setFocused(focusedIndex);
+        } else if (node._parent) {
+          // Move to parent
+          const parentIdx = visibleList.indexOf(node._parent);
+          if (parentIdx >= 0) setFocused(parentIdx);
+        }
+      }
+      break;
+
+    case "Enter":
+    case " ":
+      e.preventDefault();
+      if (focusedIndex >= 0 && focusedIndex < visibleList.length) {
+        const node = visibleList[focusedIndex];
+        if (node._children.length > 0) {
+          node._expanded = !node._expanded;
+          renderTree(treeRoot);
+          setFocused(focusedIndex);
+        }
+      }
+      break;
+  }
+});
+
+// Global keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === "Escape") {
+    if (document.activeElement === searchInput) {
+      searchInput.blur();
+      document.getElementById("tree-container").focus();
+    }
+  }
+});
+
+// ============================================================
+// Updated scrollToNode for virtual scroll
+// ============================================================
+
+// Override the earlier scrollToNode
+function scrollToNode(nodeId) {
+  const idx = visibleList.findIndex(n => n.id === nodeId);
+  if (idx >= 0) {
+    setFocused(idx); // setFocused calls scrollToIndex internally
+    // Brief highlight flash via CSS animation
+    requestAnimationFrame(() => {
+      const row = renderedRows.get(nodeId);
+      if (row) {
+        row.classList.remove("flash");
+        void row.offsetWidth; // force reflow to restart animation
+        row.classList.add("flash");
+        row.addEventListener("animationend", () => row.classList.remove("flash"), { once: true });
+      }
+    });
+  }
+}
+
+// ============================================================
+// Zoom
+// ============================================================
+
+const treeContainer = document.getElementById("tree-container");
+const zoomLevelDisplay = document.getElementById("zoom-level");
+
+function applyZoom(scale) {
+  currentScale = Math.min(3, Math.max(0.3, scale));
+  // Use font-size scaling instead of CSS transform to keep layout in sync with virtual scroll
+  contentEl.style.fontSize = (14 * currentScale) + "px";
+  zoomLevelDisplay.textContent = Math.round(currentScale * 100) + "%";
+  // Recalculate spacer and re-render with scaled row height
+  if (treeRoot) {
+    rebuildVisibleList(treeRoot);
+    renderVisibleRange();
+  }
+}
+
+// Ctrl+wheel = zoom, plain wheel = scroll (default browser behavior)
+treeContainer.addEventListener("wheel", (e) => {
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? 0.9 : 1.1;
+    applyZoom(currentScale * delta);
+  }
+}, { passive: false });
+
+document.getElementById("zoom-in").addEventListener("click", () => applyZoom(currentScale * 1.2));
+document.getElementById("zoom-out").addEventListener("click", () => applyZoom(currentScale / 1.2));
+document.getElementById("zoom-reset").addEventListener("click", () => applyZoom(1));
+
+// ============================================================
+// Scroll-driven virtual rendering
+// ============================================================
+
+document.getElementById("tree-container").addEventListener("scroll", () => {
+  requestAnimationFrame(renderVisibleRange);
+});
+
+// ============================================================
+// Test data generator (for performance testing)
+// ============================================================
+
+function generateTestData(targetNodes, maxChildren, maxDepth) {
+  const nodes = [];
+  const edges = [];
+  let idCounter = 0;
+
+  function addNode(parentId, depth) {
+    if (nodes.length >= targetNodes) return;
+    const id = "n" + (idCounter++);
+    nodes.push({
+      id,
+      name: "Node " + id,
+      description: "Auto-generated test node at depth " + depth,
+      type: depth <= 1 ? "group" : "item"
+    });
+    if (parentId !== null) {
+      edges.push({ source: parentId, target: id });
+    }
+    if (depth < maxDepth && nodes.length < targetNodes) {
+      const childCount = Math.floor(Math.random() * maxChildren) + 1;
+      for (let i = 0; i < childCount && nodes.length < targetNodes; i++) {
+        addNode(id, depth + 1);
+      }
+    }
+  }
+
+  addNode(null, 0);
+  return { nodes, edges };
+}
+
+// To test with synthetic data, run in console:
+// loadData(generateTestData(5000, 8, 10));
+
+// ============================================================
+// Init
+// ============================================================
+
+let treeRoot = null;
+
+function loadData(data) {
+  // Reset state
+  focusedIndex = -1;
+  visibleList = [];
+  searchInput.value = "";
+  searchClear.style.display = "none";
+  searchCount.textContent = "";
+  searchResults.style.display = "none";
+  searchResults.textContent = "";
+  currentMatches = new Set();
+  breadcrumbBar.textContent = "";
+  breadcrumbBar.style.display = "none";
+  detailFooter.className = "empty";
+  detailFooter.textContent = "Click a node to see its details";
+
+  // Clear existing rows and stale references
+  contentEl.querySelectorAll(".tree-row").forEach(r => r.remove());
+  renderedRows.clear();
+
+  treeRoot = buildTree(data.nodes, data.edges);
+
+  if (!treeRoot) {
+    document.getElementById("empty-state").style.display = "block";
+    document.getElementById("tree-content").style.display = "none";
+  } else {
+    document.getElementById("empty-state").style.display = "none";
+    document.getElementById("tree-content").style.display = "block";
+    totalNodeCount = getAllNodes(treeRoot).length;
+    renderTree(treeRoot);
+  }
+}
+
+// File picker
+document.getElementById("load-json-btn").addEventListener("click", () => {
+  document.getElementById("file-input").click();
+});
+
+document.getElementById("file-input").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 20 * 1024 * 1024) {
+    alert("File too large (" + (file.size / 1024 / 1024).toFixed(1) + " MB). Max 20 MB.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      if (!data || typeof data !== "object" || Array.isArray(data) || !data.nodes || !data.edges) {
+        alert("Invalid JSON: expected { nodes: [...], edges: [...] }");
+        return;
+      }
+      loadData(data);
+    } catch (err) {
+      alert("Failed to parse JSON: " + err.message);
+    }
+  };
+  reader.onerror = () => {
+    alert("Failed to read file. It may be inaccessible or corrupt.");
+  };
+  reader.readAsText(file);
+  // Reset so the same file can be re-selected
+  e.target.value = "";
+});
+
+// Show empty state on startup — use "Load JSON" to load data
+document.getElementById("empty-state").style.display = "block";
+document.getElementById("tree-content").style.display = "none";
+</script>
+
+</body>
+</html>
